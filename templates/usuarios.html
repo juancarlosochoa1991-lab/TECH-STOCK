@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH STOCK | Usuarios</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='usuarios.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-marca">
+            <i class="bi bi-box-seam"></i>
+            <h2>TECH STOCK</h2>
+            <p>Gestión de inventario</p>
+        </div>
+
+        <p class="menu-titulo">ADMINISTRACIÓN</p>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('dashboard') }}" >
+                <i class="bi bi-grid"></i>
+                Panel principal
+            </a>
+
+            <a href="{{ url_for('equipos') }}">
+                <i class="bi bi-pc-display"></i>
+                Equipos
+            </a>
+
+            <a href="{{ url_for('categorias') }}">
+                <i class="bi bi-layers"></i>
+                Categorías
+            </a>
+
+            <a href="{{ url_for('movimientos') }}">
+                <i class="bi bi-arrow-left-right"></i>
+                Movimientos
+            </a>
+
+            <a href="{{ url_for('reportes') }}">
+                <i class="bi bi-bar-chart"></i>
+                Reportes
+            </a>
+
+            <a href="{{ url_for('diagnostico') }}" >
+                <i class="bi bi-diagram-3"></i>
+                Diagnóstico lógico
+            </a>
+
+            {% if session.get('rol') == 'administrador' %}<a href="{{ url_for('usuarios') }}" class="activo"><i class="bi bi-people"></i> Usuarios</a>{% endif %}
+
+        </nav>
+
+        <form method="POST"
+              action="{{ url_for('logout') }}"
+              class="logout-form">
+
+            <button type="submit" class="btn-salir">
+                <i class="bi bi-box-arrow-right"></i>
+                Cerrar sesión
+            </button>
+
+        </form>
+
+    </aside>
+
+    <main class="contenido"><header class="barra-superior"><div><h2>Gestión de usuarios</h2><p>Administración de cuentas y permisos</p></div><div class="perfil"><i class="bi bi-person-circle"></i><strong>{{ session.nombre }}</strong></div></header><section class="usr-panel"><h2>Usuarios registrados</h2><div class="usr-actions"><form method="get"><input name="buscar" value="{{ buscar }}" placeholder="Buscar usuario"><button>Buscar</button></form><a class="usr-btn" href="{{ url_for('usuario_form') }}">Nuevo usuario</a></div><div class="usr-scroll"><table><thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>{% for u in filas %}<tr><td>{{ u.nombre }}</td><td>{{ u.usuario }}</td><td>{{ u.rol }}</td><td>{{ 'Activo' if u.estado else 'Inactivo' }}</td><td><a class="usr-btn" href="{{ url_for('usuario_form',id_usuario=u.id_usuario) }}">Editar</a>{% if u.id_usuario != session.id_usuario %}<form class="usr-inline" method="post" action="{{ url_for('estado_usuario',id_usuario=u.id_usuario) }}"><input type="hidden" name="csrf_token" value="{{ token_csrf() }}"><button>{{ 'Desactivar' if u.estado else 'Activar' }}</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="5">Sin resultados</td></tr>{% endfor %}</tbody></table></div></section></main></body></html>

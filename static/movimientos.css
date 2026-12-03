@@ -1,0 +1,217 @@
+/* ==========================================
+   MÓDULO DE MOVIMIENTOS
+   ========================================== */
+
+.mov-panel {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.mov-panel h2 {
+    color: #0f172a;
+    font-size: 23px;
+}
+
+.mov-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.mov-cabecera p {
+    color: #64748b;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* BOTONES */
+
+.mov-btn,
+.mov-cancelar {
+    display: inline-block;
+    padding: 13px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.mov-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.mov-btn:hover {
+    background: #15803d;
+}
+
+.mov-cancelar {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.mov-cancelar:hover {
+    background: #cbd5e1;
+}
+
+/* TABLA DE MOVIMIENTOS */
+
+.mov-tabla {
+    overflow-x: auto;
+}
+
+.mov-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.mov-tabla th {
+    background: #0f172a;
+    color: white;
+    text-align: left;
+}
+
+.mov-tabla th,
+.mov-tabla td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.mov-tabla tbody tr:hover {
+    background: #f1f5f9;
+}
+
+/* TIPOS DE MOVIMIENTO */
+
+.mov-tipo {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mov-tipo.entrada {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.mov-tipo.salida {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* MENSAJE DE REGISTRO */
+
+.mov-exito {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* FORMULARIO */
+
+.mov-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.mov-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.mov-form select,
+.mov-form textarea,
+.mov-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+    outline: none;
+}
+
+.mov-form input {
+    margin-bottom: 0;
+}
+
+.mov-form select:focus,
+.mov-form textarea:focus,
+.mov-form input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.mov-form textarea {
+    resize: vertical;
+}
+
+/* INFORMACIÓN */
+
+.mov-informacion {
+    grid-column: 1 / -1;
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 15px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.mov-informacion i {
+    margin-right: 8px;
+}
+
+/* ACCIONES DEL FORMULARIO */
+
+.mov-acciones {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.mov-acciones button {
+    width: auto;
+    padding: 13px 20px;
+    font-size: 14px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 800px) {
+
+    .mov-form {
+        grid-template-columns: 1fr;
+    }
+
+    .mov-cabecera {
+        align-items: flex-start;
+    }
+
+    .mov-acciones {
+        flex-wrap: wrap;
+    }
+
+}

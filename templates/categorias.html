@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH STOCK | Categorías</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-marca">
+            <i class="bi bi-box-seam"></i>
+            <h2>TECH STOCK</h2>
+            <p>Gestión de inventario</p>
+        </div>
+
+        <p class="menu-titulo">ADMINISTRACIÓN</p>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('dashboard') }}">
+                <i class="bi bi-grid"></i>
+                Panel principal
+            </a>
+
+            <a href="{{ url_for('equipos') }}">
+                <i class="bi bi-pc-display"></i>
+                Equipos
+            </a>
+
+            <a href="{{ url_for('categorias') }}" class="activo">
+                <i class="bi bi-layers"></i>
+                Categorías
+            </a>
+
+            <a href="{{ url_for('movimientos') }}">
+                <i class="bi bi-arrow-left-right"></i>
+                Movimientos
+            </a>
+
+            <a href="{{ url_for('reportes') }}">
+                <i class="bi bi-bar-chart"></i>
+                Reportes
+            </a>
+
+            <a href="{{ url_for('diagnostico') }}">
+                <i class="bi bi-diagram-3"></i>
+                Diagnóstico lógico
+            </a>
+
+            {% if session.get('rol') == 'administrador' %}<a href="{{ url_for('usuarios') }}"><i class="bi bi-people"></i> Usuarios</a>{% endif %}
+
+        </nav>
+
+        <form method="POST"
+              action="{{ url_for('logout') }}"
+              class="logout-form">
+
+            <button type="submit" class="btn-salir">
+                <i class="bi bi-box-arrow-right"></i>
+                Cerrar sesión
+            </button>
+
+        </form>
+
+    </aside>
+
+    <main class="contenido">
+
+        <header class="barra-superior">
+
+            <div>
+                <h2>Gestión de categorías</h2>
+                <p>Clasificación de equipos tecnológicos</p>
+            </div>
+
+            <div class="perfil">
+                <i class="bi bi-person-circle"></i>
+                <div>
+                    <strong>{{ nombre }}</strong>
+                    <small>{{ rol }}</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="bienvenida">
+            <h1>Categorías de equipos</h1>
+            <p>Organiza y administra las categorías del inventario.</p>
+        </section>
+
+        {% if error %}
+            <div class="alerta">{{ error }}</div>
+        {% endif %}
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% for tipo, mensaje in mensajes %}
+                <div class="mensaje-categoria {{ tipo }}">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="categoria-panel">
+
+            <div class="categoria-encabezado">
+
+                <div>
+                    <h2>Listado de categorías</h2>
+                    <p>{{ categorias|length }} registros encontrados</p>
+                </div>
+
+                {% if rol == 'administrador' %}
+                <a class="categoria-btn verde-btn"
+                   href="{{ url_for('nueva_categoria') }}">
+                    <i class="bi bi-plus-circle"></i>
+                    Nueva categoría
+                </a>
+                {% endif %}
+
+            </div>
+
+            <form method="GET"
+                  action="{{ url_for('categorias') }}"
+                  class="categoria-busqueda">
+
+                <input type="text"
+                       name="buscar"
+                       value="{{ busqueda }}"
+                       placeholder="Buscar categoría o descripción">
+
+                <button type="submit">
+                    <i class="bi bi-search"></i>
+                    Buscar
+                </button>
+
+                <a class="categoria-btn gris-btn"
+                   href="{{ url_for('categorias') }}">
+                    Limpiar
+                </a>
+
+            </form>
+
+            <div class="categoria-tabla-contenedor">
+
+                <table class="categoria-tabla">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Categoría</th>
+                            <th>Descripción</th>
+                            <th>Equipos asociados</th>
+
+                            {% if rol == 'administrador' %}
+                            <th>Acciones</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for categoria in categorias %}
+
+                        <tr>
+
+                            <td>{{ categoria.id_categoria }}</td>
+
+                            <td>
+                                <strong>{{ categoria.nombre }}</strong>
+                            </td>
+
+                            <td>
+                                {{ categoria.descripcion or 'Sin descripción' }}
+                            </td>
+
+                            <td>
+                                <span class="cantidad-equipos">
+                                    {{ categoria.total_equipos }} equipos
+                                </span>
+                            </td>
+
+                            {% if rol == 'administrador' %}
+
+                            <td>
+                                <div class="categoria-acciones">
+
+                                    <a class="accion-editar"
+                                       title="Editar categoría"
+                                       href="{{ url_for('editar_categoria', id_categoria=categoria.id_categoria) }}">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    {% if categoria.total_equipos == 0 %}
+
+                                    <form method="POST"
+                                          action="{{ url_for('eliminar_categoria', id_categoria=categoria.id_categoria) }}"
+                                          onsubmit="return confirm('¿Desea eliminar esta categoría?');">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ token_csrf() }}">
+
+                                        <button class="accion-eliminar"
+                                                title="Eliminar categoría"
+                                                type="submit">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+
+                                    </form>
+
+                                    {% else %}
+
+                                    <span class="accion-bloqueada"
+                                          title="Tiene equipos asociados">
+                                        <i class="bi bi-lock"></i>
+                                    </span>
+
+                                    {% endif %}
+
+                                </div>
+                            </td>
+
+                            {% endif %}
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="{{ 5 if rol == 'administrador' else 4 }}">
+                                No se encontraron categorías.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            TECH STOCK | Universidad Tecnológica del Perú |
+            Lenguajes de Programación - 2026
+        </footer>
+
+    </main>
+
+</body>
+</html>

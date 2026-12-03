@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH STOCK | Panel administrativo</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-marca">
+            <i class="bi bi-box-seam"></i>
+            <h2>TECH STOCK</h2>
+            <p>Gestión de inventario</p>
+        </div>
+
+        <p class="menu-titulo">ADMINISTRACIÓN</p>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('dashboard') }}" class="activo">
+                <i class="bi bi-grid"></i>
+                Panel principal
+            </a>
+
+            <a href="{{ url_for('equipos') }}">
+                <i class="bi bi-pc-display"></i>
+                Equipos
+            </a>
+
+            <a href="{{ url_for('categorias') }}">
+                <i class="bi bi-layers"></i>
+                Categorías
+            </a>
+
+            <a href="{{ url_for('movimientos') }}">
+                <i class="bi bi-arrow-left-right"></i>
+                Movimientos
+            </a>
+
+            <a href="{{ url_for('reportes') }}">
+                <i class="bi bi-bar-chart"></i>
+                Reportes
+            </a>
+
+            <a href="{{ url_for('diagnostico') }}">
+                <i class="bi bi-diagram-3"></i>
+                Diagnóstico lógico
+            </a>
+
+            {% if session.get('rol') == 'administrador' %}<a href="{{ url_for('usuarios') }}"><i class="bi bi-people"></i> Usuarios</a>{% endif %}
+
+        </nav>
+
+        <form method="POST"
+              action="{{ url_for('logout') }}"
+              class="logout-form">
+
+            <button type="submit" class="btn-salir">
+                <i class="bi bi-box-arrow-right"></i>
+                Cerrar sesión
+            </button>
+
+        </form>
+
+    </aside>
+
+    <main class="contenido">
+
+        <header class="barra-superior">
+
+            <div>
+                <h2>Panel administrativo</h2>
+                <p>Sistema inteligente de gestión de inventario</p>
+            </div>
+
+            <div class="perfil">
+                <i class="bi bi-person-circle"></i>
+
+                <div>
+                    <strong>{{ nombre }}</strong>
+                    <small>{{ rol }}</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="bienvenida">
+
+            <h1>Bienvenido a TECH STOCK</h1>
+
+            <p>
+                Controla y administra tus equipos tecnológicos
+                desde un solo lugar.
+            </p>
+
+        </section>
+
+        {% if error %}
+            <div class="alerta">{{ error }}</div>
+        {% endif %}
+
+        <section class="indicadores">
+
+            <article class="tarjeta">
+
+                <div class="icono azul">
+                    <i class="bi bi-pc-display"></i>
+                </div>
+
+                <p>Total de equipos</p>
+
+                <h2>
+                    {{ indicadores.equipos if indicadores.equipos is not none else '—' }}
+                </h2>
+
+                <small>Equipos registrados</small>
+
+            </article>
+
+            <article class="tarjeta">
+
+                <div class="icono morado">
+                    <i class="bi bi-layers"></i>
+                </div>
+
+                <p>Categorías</p>
+
+                <h2>
+                    {{ indicadores.categorias if indicadores.categorias is not none else '—' }}
+                </h2>
+
+                <small>Clasificación de equipos</small>
+
+            </article>
+
+            <article class="tarjeta">
+
+                <div class="icono verde">
+                    <i class="bi bi-arrow-left-right"></i>
+                </div>
+
+                <p>Movimientos</p>
+
+                <h2>
+                    {{ indicadores.movimientos if indicadores.movimientos is not none else '—' }}
+                </h2>
+
+                <small>Operaciones registradas</small>
+
+            </article>
+
+            <article class="tarjeta">
+
+                <div class="icono naranja">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <p>Usuarios</p>
+
+                <h2>
+                    {{ indicadores.usuarios if indicadores.usuarios is not none else '—' }}
+                </h2>
+
+                <small>Usuarios del sistema</small>
+
+            </article>
+
+        </section>
+
+        <section class="panel-paradigmas">
+
+            <h2>Paradigmas de programación</h2>
+
+            <p>Arquitectura del proyecto académico</p>
+
+            <div class="paradigmas">
+
+                <article class="paradigma">
+
+                    <h3>Python</h3>
+
+                    <span class="etiqueta azul">
+                        Multiparadigma
+                    </span>
+
+                    <p>
+                        Administración del sistema, autenticación,
+                        conexión a la base de datos e interfaz web.
+                    </p>
+
+                    <small>Implementado</small>
+
+                </article>
+
+                <article class="paradigma">
+
+                    <h3>Haskell</h3>
+
+                    <span class="etiqueta morado">
+                        Funcional
+                    </span>
+
+                    <p>
+                        Procesamiento de datos, cálculos de inventario
+                        y generación de estadísticas.
+                    </p>
+
+                    <small>Integrado</small>
+
+                </article>
+
+                <article class="paradigma">
+
+                    <h3>Prolog</h3>
+
+                    <span class="etiqueta verde">
+                        Lógico
+                    </span>
+
+                    <p>
+                        Aplicación de reglas para identificar equipos
+                        que requieren reposición según su stock.
+                    </p>
+
+                    <small>Integrado</small>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+
+            TECH STOCK | Universidad Tecnológica del Perú |
+            Lenguajes de Programación - 2026
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

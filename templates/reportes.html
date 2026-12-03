@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TECH STOCK | Reportes</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='reportes.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="rep-sidebar">
+
+        <div class="rep-logo">
+            <i class="bi bi-box-seam"></i>
+            <h2>TECH STOCK</h2>
+            <p>Gestión de inventario</p>
+        </div>
+
+        <div class="rep-menu">
+
+            <small>ADMINISTRACIÓN</small>
+
+            <a href="{{ url_for('dashboard') }}">
+                <i class="bi bi-grid"></i>
+                Panel principal
+            </a>
+
+            <a href="{{ url_for('equipos') }}">
+                <i class="bi bi-pc-display"></i>
+                Equipos
+            </a>
+
+            <a href="{{ url_for('categorias') }}">
+                <i class="bi bi-layers"></i>
+                Categorías
+            </a>
+
+            <a href="{{ url_for('movimientos') }}">
+                <i class="bi bi-arrow-left-right"></i>
+                Movimientos
+            </a>
+
+            <a class="activo"
+               href="{{ url_for('reportes') }}">
+                <i class="bi bi-bar-chart"></i>
+                Reportes
+            </a>
+
+            <a href="{{ url_for('diagnostico') }}">
+                <i class="bi bi-diagram-3"></i>
+                Diagnóstico lógico
+            </a>
+
+            {% if session.get('rol') == 'administrador' %}<a href="{{ url_for('usuarios') }}"><i class="bi bi-people"></i> Usuarios</a>{% endif %}
+
+        </div>
+
+        <a class="rep-volver"
+           href="{{ url_for('dashboard') }}">
+            <i class="bi bi-arrow-left"></i>
+            Volver al panel
+        </a>
+
+    </aside>
+
+    <main class="rep-contenido">
+
+        <header class="rep-header">
+
+            <div>
+                <h2>Reportes y estadísticas</h2>
+                <p>Administración del inventario</p>
+            </div>
+
+            <div class="rep-usuario">
+                <i class="bi bi-person-circle"></i>
+                <div>
+                    <strong>{{ nombre }}</strong>
+                    <p>{{ rol }}</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="rep-banner">
+
+            <h1>Reportes inteligentes</h1>
+
+            <p>
+                Procesamiento de datos mediante
+                programación funcional con Haskell.
+            </p>
+
+            <span class="rep-etiqueta">
+                <i class="bi bi-code-slash"></i>
+                Motor de procesamiento Haskell
+            </span>
+
+        </section>
+
+        {% if error %}
+        <div class="rep-error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if resultado %}
+
+        <section class="rep-grid">
+
+            <article class="rep-card">
+                <i class="bi bi-pc-display rep-azul"></i>
+                <p>Total de equipos activos</p>
+                <h2>{{ resultado.total_equipos }}</h2>
+                <small>Equipos registrados</small>
+            </article>
+
+            <article class="rep-card">
+                <i class="bi bi-boxes rep-morado"></i>
+                <p>Total de unidades</p>
+                <h2>{{ resultado.total_unidades }}</h2>
+                <small>Unidades en inventario</small>
+            </article>
+
+            <article class="rep-card">
+                <i class="bi bi-cash-stack rep-verde"></i>
+                <p>Valor del inventario</p>
+                <h2>
+                    S/ {{ "{:,.2f}".format(resultado.valor_inventario) }}
+                </h2>
+                <small>Valor económico total</small>
+            </article>
+
+            <article class="rep-card">
+                <i class="bi bi-calculator rep-azul"></i>
+                <p>Precio promedio</p>
+                <h2>
+                    S/ {{ "{:,.2f}".format(resultado.precio_promedio) }}
+                </h2>
+                <small>Promedio por equipo registrado</small>
+            </article>
+
+            <article class="rep-card">
+                <i class="bi bi-check-circle rep-verde"></i>
+                <p>Equipos disponibles</p>
+                <h2>{{ resultado.disponibles }}</h2>
+                <small>Stock suficiente</small>
+            </article>
+
+            <article class="rep-card">
+                <i class="bi bi-exclamation-triangle rep-naranja"></i>
+                <p>Equipos con stock bajo</p>
+                <h2>{{ resultado.stock_bajo }}</h2>
+                <small>Requieren reposición</small>
+            </article>
+
+            <article class="rep-card">
+                <i class="bi bi-x-circle rep-rojo"></i>
+                <p>Equipos sin stock</p>
+                <h2>{{ resultado.sin_stock }}</h2>
+                <small>Sin unidades disponibles</small>
+            </article>
+
+        </section>
+
+        <section class="rep-panel">
+
+            <div class="rep-panel-header">
+                <div>
+                    <h2>Detalle del inventario</h2>
+                    <p>Información actualizada desde MySQL</p>
+                </div>
+
+                <button onclick="window.print()"
+                        class="rep-boton">
+                    <i class="bi bi-printer"></i>
+                    Imprimir reporte
+                </button>
+            </div>
+
+            <div class="rep-tabla-scroll">
+
+                <table class="rep-tabla">
+
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Equipo</th>
+                            <th>Marca</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Stock mínimo</th>
+                            <th>Disponibilidad</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for equipo in equipos %}
+
+                        <tr>
+                            <td>{{ equipo.codigo }}</td>
+                            <td>{{ equipo.nombre }}</td>
+                            <td>{{ equipo.marca }}</td>
+
+                            <td>
+                                S/ {{ "{:,.2f}".format(equipo.precio) }}
+                            </td>
+
+                            <td>{{ equipo.stock }}</td>
+                            <td>{{ equipo.stock_minimo }}</td>
+
+                            <td>
+
+                                {% if equipo.stock == 0 %}
+
+                                <span class="rep-estado sin-stock">
+                                    Sin stock
+                                </span>
+
+                                {% elif equipo.stock < equipo.stock_minimo %}
+
+                                <span class="rep-estado bajo">
+                                    Stock bajo
+                                </span>
+
+                                {% else %}
+
+                                <span class="rep-estado disponible">
+                                    Disponible
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7">
+                                No existen equipos activos.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="rep-panel">
+
+            <h2>Programación funcional aplicada</h2>
+
+            <p>
+                Los indicadores fueron calculados mediante
+                funciones puras de Haskell, utilizando listas,
+                map, filter, sum y pattern matching.
+            </p>
+
+            <div class="rep-tecnologias">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>MySQL</span>
+                <span>Haskell</span>
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        <footer class="rep-footer">
+            TECH STOCK | Universidad Tecnológica del Perú |
+            Lenguajes de Programación - 2026
+        </footer>
+
+    </main>
+
+</body>
+</html>

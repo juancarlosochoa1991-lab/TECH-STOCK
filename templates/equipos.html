@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TECH STOCK | Equipos</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilos.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-marca">
+            <i class="bi bi-box-seam"></i>
+            <h2>TECH STOCK</h2>
+            <p>Gestión de inventario</p>
+        </div>
+
+        <p class="menu-titulo">ADMINISTRACIÓN</p>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('dashboard') }}">
+                <i class="bi bi-grid"></i>
+                Panel principal
+            </a>
+
+            <a href="{{ url_for('equipos') }}" class="activo">
+                <i class="bi bi-pc-display"></i>
+                Equipos
+            </a>
+
+            <a href="{{ url_for('categorias') }}">
+                <i class="bi bi-layers"></i>
+                Categorías
+            </a>
+
+            <a href="{{ url_for('movimientos') }}">
+                <i class="bi bi-arrow-left-right"></i>
+                Movimientos
+            </a>
+
+            <a href="{{ url_for('reportes') }}">
+                <i class="bi bi-bar-chart"></i>
+                Reportes
+            </a>
+
+            <a href="{{ url_for('diagnostico') }}">
+                <i class="bi bi-diagram-3"></i>
+                Diagnóstico lógico
+            </a>
+
+            {% if session.get('rol') == 'administrador' %}<a href="{{ url_for('usuarios') }}"><i class="bi bi-people"></i> Usuarios</a>{% endif %}
+
+        </nav>
+
+        <form method="POST"
+              action="{{ url_for('logout') }}"
+              class="logout-form">
+
+            <button type="submit" class="btn-salir">
+                <i class="bi bi-box-arrow-right"></i>
+                Cerrar sesión
+            </button>
+
+        </form>
+
+    </aside>
+
+    <main class="contenido">
+
+        <header class="barra-superior">
+
+            <div>
+                <h2>Gestión de equipos</h2>
+                <p>Administración de equipos tecnológicos</p>
+            </div>
+
+            <div class="perfil">
+                <i class="bi bi-person-circle"></i>
+
+                <div>
+                    <strong>{{ nombre }}</strong>
+                    <small>{{ rol }}</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="bienvenida">
+
+            <h1>Inventario de equipos</h1>
+
+            <p>
+                Registra, consulta y administra tus
+                equipos tecnológicos.
+            </p>
+
+        </section>
+
+        {% if error %}
+            <div class="alerta">{{ error }}</div>
+        {% endif %}
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+            {% for tipo, mensaje in mensajes %}
+
+                <div class="mensaje-categoria {{ tipo }}">
+                    {{ mensaje }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+        <section class="categoria-panel">
+
+            <div class="categoria-encabezado">
+
+                <div>
+                    <h2>Listado de equipos</h2>
+                    <p>{{ equipos|length }} registros encontrados</p>
+                </div>
+
+                {% if rol == 'administrador' %}
+
+                    <a href="{{ url_for('nuevo_equipo') }}"
+                       class="categoria-btn verde-btn">
+
+                        <i class="bi bi-plus-circle"></i>
+                        Nuevo equipo
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <form method="GET"
+                  action="{{ url_for('equipos') }}"
+                  class="categoria-busqueda">
+
+                <input type="text"
+                       name="buscar"
+                       value="{{ busqueda }}"
+                       placeholder="Buscar código, nombre o marca">
+
+                <button type="submit">
+
+                    <i class="bi bi-search"></i>
+                    Buscar
+
+                </button>
+
+                <a href="{{ url_for('equipos') }}"
+                   class="categoria-btn gris-btn">
+
+                    Limpiar
+
+                </a>
+
+            </form>
+
+            <div class="categoria-tabla-contenedor">
+
+                <table class="categoria-tabla">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Código</th>
+                            <th>Equipo</th>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Stock mínimo</th>
+                            <th>Disponibilidad</th>
+                            <th>Estado</th>
+
+                            {% if rol == 'administrador' %}
+                                <th>Acciones</th>
+                            {% endif %}
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for equipo in equipos %}
+
+                        <tr>
+
+                            <td>{{ equipo.codigo }}</td>
+
+                            <td>{{ equipo.nombre }}</td>
+
+                            <td>{{ equipo.marca }}</td>
+
+                            <td>{{ equipo.modelo or '—' }}</td>
+
+                            <td>{{ equipo.categoria }}</td>
+
+                            <td>
+                                S/ {{ "%.2f"|format(equipo.precio) }}
+                            </td>
+
+                            <td>{{ equipo.stock }}</td>
+
+                            <td>{{ equipo.stock_minimo }}</td>
+
+                            <td>
+
+                                {% if equipo.stock == 0 %}
+
+                                    <span style="
+                                        background: #fee2e2;
+                                        color: #b91c1c;
+                                        padding: 6px 10px;
+                                        border-radius: 20px;
+                                        font-size: 12px;
+                                        white-space: nowrap;">
+
+                                        Agotado
+
+                                    </span>
+
+                                {% elif equipo.stock <= equipo.stock_minimo %}
+
+                                    <span style="
+                                        background: #fef3c7;
+                                        color: #92400e;
+                                        padding: 6px 10px;
+                                        border-radius: 20px;
+                                        font-size: 12px;
+                                        white-space: nowrap;">
+
+                                        Stock bajo
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span style="
+                                        background: #dcfce7;
+                                        color: #166534;
+                                        padding: 6px 10px;
+                                        border-radius: 20px;
+                                        font-size: 12px;">
+
+                                        Disponible
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if equipo.estado == 1 %}
+
+                                    <span style="
+                                        background: #dcfce7;
+                                        color: #166534;
+                                        padding: 6px 10px;
+                                        border-radius: 20px;
+                                        font-size: 12px;">
+
+                                        Activo
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span style="
+                                        background: #fee2e2;
+                                        color: #b91c1c;
+                                        padding: 6px 10px;
+                                        border-radius: 20px;
+                                        font-size: 12px;">
+
+                                        Inactivo
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            {% if rol == 'administrador' %}
+
+                            <td>
+
+                                <div class="categoria-acciones">
+
+                                    <a href="{{ url_for('editar_equipo', id_equipo=equipo.id_equipo) }}"
+                                       class="accion-editar"
+                                       title="Editar equipo">
+
+                                        <i class="bi bi-pencil-square"></i>
+
+                                    </a>
+
+                                    <form method="POST"
+                                          action="{{ url_for('cambiar_estado_equipo', id_equipo=equipo.id_equipo) }}"
+                                          onsubmit="return confirm('¿Desea cambiar el estado de este equipo?');">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ token_csrf() }}">
+
+                                        {% if equipo.estado == 1 %}
+
+                                            <button type="submit"
+                                                    class="accion-eliminar"
+                                                    title="Desactivar equipo">
+
+                                                <i class="bi bi-x-circle"></i>
+
+                                            </button>
+
+                                        {% else %}
+
+                                            <button type="submit"
+                                                    class="accion-editar"
+                                                    title="Reactivar equipo"
+                                                    style="background: #dcfce7; color: #16a34a;">
+
+                                                <i class="bi bi-check-circle"></i>
+
+                                            </button>
+
+                                        {% endif %}
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                            {% endif %}
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="{{ 11 if rol == 'administrador' else 10 }}"
+                                style="text-align: center;">
+
+                                No se encontraron equipos.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+
+            TECH STOCK | Universidad Tecnológica del Perú |
+            Lenguajes de Programación - 2026
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,393 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eff3f8;
+    color: #111827;
+}
+
+.rep-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background: #111827;
+    color: white;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.rep-logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.rep-logo i {
+    font-size: 40px;
+    color: #60a5fa;
+}
+
+.rep-logo h2 {
+    color: #60a5fa;
+    margin: 12px 0 5px;
+    font-size: 25px;
+}
+
+.rep-logo p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.rep-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.rep-menu small {
+    color: #94a3b8;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.rep-menu a,
+.rep-menu span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.rep-menu i {
+    font-size: 20px;
+}
+
+.rep-menu a:hover,
+.rep-menu a.activo {
+    background: #2563eb;
+    color: white;
+}
+
+.rep-menu span {
+    opacity: 0.6;
+}
+
+.rep-volver {
+    margin-top: auto;
+    padding: 15px;
+    background: #1e293b;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.rep-contenido {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.rep-header {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.rep-header h2 {
+    margin: 0 0 6px;
+}
+
+.rep-header p {
+    color: #64748b;
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.rep-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rep-usuario i {
+    font-size: 35px;
+    color: #2563eb;
+}
+
+.rep-banner {
+    background: linear-gradient(
+        120deg, #1e3a8a, #2563eb
+    );
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.rep-banner h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+}
+
+.rep-banner p {
+    color: #dbeafe;
+}
+
+.rep-etiqueta {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.rep-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.rep-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+.rep-card i {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.rep-card p {
+    color: #64748b;
+    margin: 16px 0 10px;
+}
+
+.rep-card h2 {
+    font-size: 28px;
+    margin: 8px 0 14px;
+}
+
+.rep-card small {
+    color: #94a3b8;
+}
+
+.rep-azul {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.rep-verde {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.rep-morado {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.rep-naranja {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.rep-rojo {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.rep-panel {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.rep-panel h2 {
+    margin: 0 0 10px;
+    font-size: 23px;
+}
+
+.rep-panel p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.rep-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.rep-boton {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.rep-boton:hover {
+    background: #1d4ed8;
+}
+
+.rep-tabla-scroll {
+    overflow-x: auto;
+}
+
+.rep-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.rep-tabla th {
+    background: #111827;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.rep-tabla td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.rep-tabla tbody tr:hover {
+    background: #f8fafc;
+}
+
+.rep-estado {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.disponible {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.bajo {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.sin-stock {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.rep-tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.rep-tecnologias span {
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rep-error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.rep-footer {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+    .rep-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .rep-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .rep-contenido {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .rep-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rep-header,
+    .rep-panel-header {
+        flex-wrap: wrap;
+    }
+}
+
+@media print {
+    .rep-sidebar,
+    .rep-boton,
+    .rep-usuario {
+        display: none;
+    }
+
+    .rep-contenido {
+        margin: 0;
+        padding: 0;
+    }
+
+    .rep-card,
+    .rep-panel {
+        break-inside: avoid;
+    }
+
+    body {
+        background: white;
+    }
+}

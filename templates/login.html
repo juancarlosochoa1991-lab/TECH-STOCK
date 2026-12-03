@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH STOCK | Inicio de sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+
+        <div class="marca">
+            <h1>TECH STOCK</h1>
+            <p>Sistema inteligente de gestión de inventario</p>
+        </div>
+
+        <div class="login-card">
+
+            <h2>Bienvenido</h2>
+            <p class="subtitulo">Ingresa tus credenciales para continuar</p>
+
+            {% if error %}
+                <div class="alerta">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <label for="usuario">Usuario</label>
+                <input type="text"
+                       id="usuario"
+                       name="usuario"
+                       placeholder="Ingrese su usuario"
+                       required>
+
+                <label for="clave">Contraseña</label>
+                <input type="password"
+                       id="clave"
+                       name="clave"
+                       placeholder="Ingrese su contraseña"
+                       required>
+
+                <button type="submit">Iniciar sesión</button>
+
+            </form>
+
+            <div class="pie">
+                <p>Universidad Tecnológica del Perú</p>
+                <p>Lenguajes de Programación - 2026</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
